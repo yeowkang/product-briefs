@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workato Product Brief — February 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--teal:#27989F;--teal-lt:#3FB8C0;--teal-dk:#065F69;--card:#FAFAFA;--border:rgba(39,152,159,.2);--t1:#1A1A1A;--t2:#4A4A4A;--hl:rgba(39,152,159,.08);--ok:#10B981;--warn:#F59E0B;--err:#EF4444;--info:#06B6D4;--purp:#8B5CF6;--ora:#EA580C;--ind:#4F46E5}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff,#f5f5f5);color:var(--t1);min-height:100vh;font-size:16px;line-height:1.7}
+        .ctr{max-width:1100px;margin:0 auto;padding:30px 20px}
+        header{text-align:center;margin-bottom:28px;padding:38px 28px;background:linear-gradient(135deg,var(--teal-dk),var(--teal) 60%,var(--teal-lt));border-radius:16px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(39,152,159,.2)}
+        header::before{content:'';position:absolute;top:-50px;right:-50px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.06)}
+        header *{position:relative;z-index:1}
+        header h1{font-size:2.2em;font-weight:700;color:#fff;margin-bottom:6px}
+        header .sub{font-size:1.05em;color:rgba(255,255,255,.9);font-weight:300}
+        header .tag{display:inline-block;margin-top:14px;padding:10px 24px;background:rgba(255,255,255,.15);border-radius:8px;color:#fff;font-size:.9em}
+        .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px;margin-bottom:24px;position:sticky;top:0;z-index:10}
+        .tbtn{flex:1;min-width:80px;padding:10px 5px;border:none;background:0;color:var(--t2);border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.85em;font-weight:500;transition:.2s;text-align:center}
+        .tbtn:hover{background:var(--hl);color:var(--teal-dk)}
+        .tbtn.on{background:var(--teal);color:#fff;font-weight:600}
+        .tp{display:none}.tp.on{display:block}
+        h2{font-size:1.45em;font-weight:600;color:var(--teal-dk);margin:28px 0 14px}
+        h3{font-size:1.08em;font-weight:600;color:var(--teal);margin:22px 0 8px;border-left:4px solid var(--teal);padding-left:12px}
+        h4{font-size:1em;font-weight:600;margin:14px 0 6px}
+        p{color:var(--t2);margin-bottom:10px}
+        ul,ol{color:var(--t2);padding-left:22px;margin-bottom:10px}
+        li{margin-bottom:5px}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0}
+        .scard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0;border-left:4px solid var(--teal)}
+        .br{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+        .b{display:inline-block;padding:4px 12px;border-radius:14px;font-size:.74em;font-weight:600}
+        .b-new{background:#e0f2f1;color:var(--teal-dk)}.b-imp{background:#e8eaf6;color:#283593}
+        .b-fix{background:#fff3e0;color:#e65100}.b-dep{background:#e8f5e9;color:#2e7d32}
+        .note{background:#fff8e1;border:1px solid #ffecb3;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .note strong{color:#f57f17}
+        .tip{background:#e8f5e9;border:1px solid #c8e6c9;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .tip strong{color:#2e7d32}
+        .highlight{background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .highlight strong{color:#1565c0}
+        table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.88em}
+        th{text-align:left;padding:10px 12px;background:#f0f0f0;border-bottom:2px solid #ddd;font-size:.78em;font-weight:600;color:#555}
+        td{padding:10px 12px;border-bottom:1px solid #eee;vertical-align:top}
+        .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+        .metric{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;border-left:4px solid var(--teal)}
+        .metric .val{font-size:2em;font-weight:700;color:var(--teal-dk);line-height:1.1}
+        .metric .lbl{font-size:.78em;color:var(--t2);margin-top:4px}
+        .metric .chg{font-size:.82em;font-weight:600;margin-top:6px}
+        .chg.up{color:var(--ok)}.chg.down{color:var(--err)}.chg.flat{color:var(--warn)}
+        .acc{margin:14px 0}
+        .acc-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+        .acc-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--card);cursor:pointer;user-select:none;transition:.2s}
+        .acc-header:hover{background:var(--hl)}
+        .acc-header h4{margin:0;font-size:.95em;color:var(--teal-dk)}
+        .acc-arrow{font-size:1.1em;color:var(--teal);transition:transform .2s}
+        .acc-item.open .acc-arrow{transform:rotate(180deg)}
+        .acc-body{display:none;padding:18px;background:#fff;border-top:1px solid var(--border)}
+        .acc-item.open .acc-body{display:block}
+        .tag-pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.74em;font-weight:600;margin:2px}
+        .tag-pill.green{background:#e8f5e9;color:#2e7d32}
+        .tag-pill.blue{background:#e3f2fd;color:#1565c0}
+        .tag-pill.orange{background:#fff3e0;color:#e65100}
+        .tag-pill.purple{background:#ede7f6;color:#4527a0}
+        footer{text-align:center;margin-top:50px;padding:28px 20px;border-top:1px solid var(--border);color:var(--t2);font-size:.82em}
+        @media(max-width:768px){.g2,.g3{grid-template-columns:1fr}header h1{font-size:1.6em}.tbtn{font-size:.85em;min-width:55px;padding:8px 3px}.ctr{padding:14px 10px}}
+    </style>
+</head>
+<body>
+<div class="ctr">
+
+<header>
+    <h1>Workato Product Brief</h1>
+    <p class="sub">Platform updates, new features, and partner highlights</p>
+    <span class="tag">February 2026 &nbsp;·&nbsp; Partner Connect Edition</span>
+</header>
+
+<div class="tabs">
+    <button class="tbtn on" onclick="go('t1')">Highlights</button>
+    <button class="tbtn" onclick="go('t2')">New Features</button>
+    <button class="tbtn" onclick="go('t3')">Improvements</button>
+    <button class="tbtn" onclick="go('t4')">Partner Updates</button>
+    <button class="tbtn" onclick="go('t5')">Roadmap</button>
+</div>
+
+<!-- T1 — HIGHLIGHTS -->
+<div id="t1" class="tp on">
+    <h2>February 2026 Highlights</h2>
+    <p>February marks the launch of Multi-Agent Orchestration in beta, the Workato Copilot Recipe Explainer, and a major expansion of our AI governance controls. We also welcome 9 new connectors and ship a critical fix for the Jira Cloud trigger.</p>
+
+    <div class="g3" style="margin:20px 0">
+        <div class="metric"><div class="val">9</div><div class="lbl">New Connectors</div><div class="chg flat">Steady pace</div></div>
+        <div class="metric"><div class="val">2</div><div class="lbl">Major Features Shipped</div><div class="chg up">On schedule</div></div>
+        <div class="metric"><div class="val">1.28B</div><div class="lbl">Jobs / Day</div><div class="chg up">↑ 6.7% vs Jan</div></div>
+    </div>
+
+    <h3>Top 3 Things to Know This Month</h3>
+    <div class="scard">
+        <h4>1. Multi-Agent Orchestration — Beta Launch</h4>
+        <p>As previewed in January, Multi-Agent Orchestration is now available in beta for Enterprise+ customers. You can deploy up to 5 agents in a single workflow, each with its own goal, tool set, and memory. A supervisor agent handles coordination and exception escalation. Beta participants will have direct access to the product team for feedback sessions.</p>
+        <div class="br"><span class="b b-new">Beta</span><span class="b b-dep">Enterprise+</span></div>
+    </div>
+    <div class="scard">
+        <h4>2. Workato Copilot — Recipe Explainer</h4>
+        <p>Copilot can now explain any recipe in plain English on demand. Open any recipe and click <strong>Explain this recipe</strong> to get a structured breakdown of what the recipe does, why each step exists, and what errors it handles. Available on all plans at no additional cost.</p>
+        <div class="br"><span class="b b-new">New</span><span class="b b-dep">All Plans</span></div>
+    </div>
+    <div class="scard">
+        <h4>3. AI Governance Controls</h4>
+        <p>New workspace-level controls give admins visibility and oversight of all AI activity: which recipes invoke LLMs, which models are being used, token consumption by team, and the ability to allowlist/blocklist specific AI models. Configurable under <strong>Settings → AI Governance</strong>.</p>
+        <div class="br"><span class="b b-new">New</span><span class="b b-dep">Enterprise</span></div>
+    </div>
+
+    <h3>Platform Metrics — February 2026</h3>
+    <table>
+        <tr><th>Metric</th><th>February 2026</th><th>January 2026</th><th>Change</th></tr>
+        <tr><td>Active Recipes</td><td>5,040,000</td><td>4,820,000</td><td style="color:var(--ok)">+4.6%</td></tr>
+        <tr><td>Jobs Processed / Day</td><td>1.28B</td><td>1.2B</td><td style="color:var(--ok)">+6.7%</td></tr>
+        <tr><td>New Connectors</td><td>9</td><td>14</td><td style="color:var(--warn)">-35%</td></tr>
+        <tr><td>Beta Program Participants</td><td>47</td><td>12</td><td style="color:var(--ok)">+292%</td></tr>
+        <tr><td>Copilot Queries / Day</td><td>38,000</td><td>24,000</td><td style="color:var(--ok)">+58%</td></tr>
+    </table>
+</div>
+
+<!-- T2 — NEW FEATURES -->
+<div id="t2" class="tp">
+    <h2>New Features</h2>
+    <p>All features listed below are live as of February 10, 2026 unless otherwise noted.</p>
+
+    <h3>Multi-Agent Orchestration</h3>
+    <div class="card">
+        <p>Multi-Agent Orchestration introduces <strong>Agent Fleets</strong> — a new recipe primitive that allows multiple AI agents to collaborate on a shared goal. Unlike a single agent recipe, an Agent Fleet:</p>
+        <ul>
+            <li>Runs up to 5 parallel agents, each with an independent task assignment</li>
+            <li>Includes a <strong>Supervisor Agent</strong> that monitors all agents and merges results</li>
+            <li>Supports sequential, parallel, and conditional agent routing</li>
+            <li>Provides a real-time execution graph in the job monitor</li>
+            <li>Shared memory pool allows agents to pass context between each other</li>
+        </ul>
+        <div class="highlight"><strong>Beta access:</strong> Apply via the Partner Portal under Programs → Beta Access. Cohort 1 closes March 1, 2026.</div>
+    </div>
+
+    <h3>AI Governance Controls</h3>
+    <div class="card">
+        <p>The new AI Governance dashboard gives workspace admins full visibility into AI usage:</p>
+        <table>
+            <tr><th>Control</th><th>Description</th><th>Scope</th></tr>
+            <tr><td>Model Allowlist</td><td>Restrict which LLM models recipes can use</td><td>Workspace</td></tr>
+            <tr><td>Token Budget</td><td>Set monthly token limits per team or project</td><td>Team / Project</td></tr>
+            <tr><td>AI Activity Log</td><td>Full audit trail of all LLM calls with inputs/outputs</td><td>Workspace</td></tr>
+            <tr><td>PII Masking</td><td>Automatically redact PII before sending data to LLMs</td><td>Workspace / Recipe</td></tr>
+            <tr><td>Model Blocklist</td><td>Prevent specific models from being used in any recipe</td><td>Workspace</td></tr>
+        </table>
+        <div class="note"><strong>⚠️ Note:</strong> PII Masking is in beta and currently supports US and EU PII formats. APAC formats (AU, SG, JP) are targeted for March 2026.</div>
+    </div>
+
+    <h3>Copilot Recipe Explainer</h3>
+    <div class="card">
+        <p>Available from the recipe editor toolbar. The explainer generates a structured output covering:</p>
+        <ul>
+            <li><strong>Business Purpose:</strong> What problem this recipe solves in plain language</li>
+            <li><strong>Trigger:</strong> What starts the recipe and under what conditions</li>
+            <li><strong>Step-by-Step Logic:</strong> What each action does and why</li>
+            <li><strong>Error Handling:</strong> What happens when something goes wrong</li>
+            <li><strong>Dependencies:</strong> Connections, data tables, and other recipes this recipe relies on</li>
+        </ul>
+        <div class="tip"><strong>✅ Use case for partners:</strong> Speed up customer handover documentation. Instead of writing recipe documentation manually, use the Explainer to generate a first draft in seconds.</div>
+    </div>
+
+    <h3>Additional New Features</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Workato CLI 2.0</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>The Workato CLI has been fully rewritten and is now available as <code>wkt</code>. Key additions: recipe push/pull with environment targeting, connection management, MCP server deployment from YAML manifests, and a local recipe simulator for offline testing. Install via <code>npm install -g @workato/cli</code>.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Custom Connector SDK v3</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>SDK v3 introduces typed action schemas, automatic pagination helpers, built-in OAuth 2.0 PKCE support, and a new testing harness for local connector development. Existing SDK v2 connectors continue to work without modification. Migration guide available in developer docs.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Recipe Linting & Best Practice Checks</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>A new linting engine runs automatically when you save a recipe and flags common issues: missing error handlers, hardcoded credentials, overly broad data scopes, and performance anti-patterns. Each flag includes a one-click fix suggestion. Can be disabled per-recipe for advanced use cases.</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- T3 — IMPROVEMENTS -->
+<div id="t3" class="tp">
+    <h2>Improvements & Fixes</h2>
+
+    <h3>Performance Improvements</h3>
+    <table>
+        <tr><th>Area</th><th>Improvement</th><th>Impact</th></tr>
+        <tr><td>Agent Recipes</td><td>Tool call latency reduced by 28%</td><td>Faster agent execution for all AWE recipes</td></tr>
+        <tr><td>Data Tables</td><td>Bulk insert now supports 50,000 rows/batch (up from 10,000)</td><td>5x throughput for data ingestion recipes</td></tr>
+        <tr><td>Lookup Tables</td><td>In-memory caching added for tables under 10MB</td><td>Sub-millisecond lookups for high-frequency recipes</td></tr>
+        <tr><td>Recipe Editor</td><td>Formula autocomplete latency reduced from 800ms to 120ms</td><td>Significantly faster formula writing experience</td></tr>
+    </table>
+
+    <h3>Bug Fixes</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Jira Cloud — New Issue Trigger Missed Events</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Fixed a critical bug where the Jira Cloud "New Issue" trigger would miss events during Jira's scheduled maintenance windows. Events created during the maintenance window were not backfilled when the connection resumed. The trigger now uses a polling fallback during detected outages to ensure no events are lost.</p><div class="br"><span class="b b-fix">Critical Fix</span><span class="b b-dep">Jira Cloud Connector v4.3.1</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Copilot — Incorrect Schema Inference for Nested Objects</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Copilot was incorrectly flattening nested JSON objects when suggesting data mappings for deeply nested API responses (3+ levels). The suggestion engine now correctly preserves nesting depth up to 10 levels.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">Copilot Engine</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>OKTA Connection — Token Refresh on Expiry</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Fixed an issue where Okta connections using short-lived access tokens (less than 1 hour) would fail to refresh automatically, causing recipe errors. The OAuth token manager now refreshes proactively 5 minutes before expiry rather than on failure.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">Okta Connector v2.1.3</span></div></div>
+        </div>
+    </div>
+
+    <h3>Connector Updates</h3>
+    <table>
+        <tr><th>Connector</th><th>Version</th><th>Changes</th></tr>
+        <tr><td>Jira Cloud</td><td>v4.3.1</td><td>New Issue trigger fix, Assets (Insight) actions added</td></tr>
+        <tr><td>HubSpot</td><td>v3.5.0</td><td>Deals v3 API migration, new association actions</td></tr>
+        <tr><td>Okta</td><td>v2.1.3</td><td>Token refresh fix, Groups API v2 support</td></tr>
+        <tr><td>Coupa</td><td>v2.0.0</td><td>Full rewrite on Coupa R39 API, new procurement actions</td></tr>
+        <tr><td>Zendesk</td><td>v4.8.1</td><td>Side Conversations trigger, Sunshine custom objects</td></tr>
+    </table>
+</div>
+
+<!-- T4 — PARTNER UPDATES -->
+<div id="t4" class="tp">
+    <h2>Partner Updates</h2>
+
+    <h3>Partner AI Accelerator — Cohort 1 Results</h3>
+    <div class="card">
+        <p>The first cohort of the Partner AI Accelerator Program (20 partners) completed their 30-day kickoff sprint. Early results:</p>
+        <ul>
+            <li><strong>14 of 20 partners</strong> have an active AI demo built and customer-ready</li>
+            <li><strong>6 customer POCs</strong> initiated within the first 30 days</li>
+            <li><strong>$1.2M in qualified pipeline</strong> attributed to accelerator partners</li>
+            <li>Average time to first AI demo: <strong>8 days</strong></li>
+        </ul>
+        <div class="tip"><strong>✅ Applications still open</strong> for Cohort 2 (starts March 10). Apply via Partner Portal.</div>
+    </div>
+
+    <h3>New Partner Tier: Elite</h3>
+    <div class="scard">
+        <h4>Introducing Workato Elite Partners</h4>
+        <p>A new top-tier partner designation has been created for partners with exceptional performance across pipeline, certifications, and customer success. Elite benefits include:</p>
+        <ul>
+            <li>Dedicated Partner Success Manager (PSM) — not shared</li>
+            <li>First access to all beta programs and roadmap previews</li>
+            <li>Joint go-to-market funding up to $50,000/year</li>
+            <li>Workato-branded "Powered by Workato AI" certification for your product</li>
+            <li>Featured placement on the Workato homepage partner section</li>
+        </ul>
+        <p>Elite tier launches April 1, 2026. Qualification criteria available in the Partner Portal.</p>
+    </div>
+
+    <h3>Workato World Tour 2026 — Partner Sponsorship</h3>
+    <div class="card">
+        <p>Workato World Tour kicks off in March 2026 with stops in 8 cities. Partner sponsorship packages are available:</p>
+        <table>
+            <tr><th>Package</th><th>Price</th><th>Includes</th></tr>
+            <tr><td>Platinum Sponsor</td><td>$25,000</td><td>Booth, speaking slot, co-branded session, 10 tickets</td></tr>
+            <tr><td>Gold Sponsor</td><td>$12,000</td><td>Booth, co-branded demo, 5 tickets</td></tr>
+            <tr><td>Silver Sponsor</td><td>$5,000</td><td>Logo placement, 2 tickets</td></tr>
+        </table>
+        <p>Contact your Partner Manager by February 28 to secure sponsorship.</p>
+    </div>
+</div>
+
+<!-- T5 — ROADMAP -->
+<div id="t5" class="tp">
+    <h2>Roadmap Preview</h2>
+    <p>What is coming in March and Q2 2026. All dates and features are subject to change.</p>
+    <div class="note"><strong>⚠️ Confidential:</strong> Roadmap information is for partner use only and should not be shared externally without written approval from your Workato partner manager.</div>
+
+    <h3>March 2026</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Embedded White-Label Agents — GA</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>ISV partners can embed fully branded AI agents into their own product UI. Workato handles the agent runtime, tool calling, and observability — invisible to the end user. Includes a white-label Agent SDK for React and Vue. Target: March 10, 2026.</p><div class="br"><span class="b b-dep">Embedded Partners</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>FedRAMP Moderate Authorization</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Authorization expected by March 31. This opens U.S. federal, state, and local government opportunities. GovCloud infrastructure is already live; authorization is pending final audit sign-off. Partner enablement materials for SLED market will be available March 15.</p><div class="br"><span class="b b-new">Compliance</span></div></div>
+        </div>
+    </div>
+
+    <h3>Q2 2026 Preview</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Natural Language Recipe Builder (AI-First)</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Describe a workflow in plain English and Workato generates a complete recipe — trigger, actions, error handling, and data mappings — ready to test. Target: April 2026.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Workato Marketplace — AI-Powered Discovery</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>The connector and template marketplace will be upgraded with semantic search, use-case browsing, and an AI assistant that recommends connectors based on natural language descriptions of your integration need. Target: May 2026.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Cross-Workspace Recipe Sharing</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Partners building for multiple customer workspaces will be able to publish and distribute recipes across all managed workspaces from a single Partner Hub, with version control and one-click deployment. Target: June 2026.</p></div>
+        </div>
+    </div>
+
+    <h3>Roadmap Summary</h3>
+    <table>
+        <tr><th>Feature</th><th>Target</th><th>Plans</th><th>Status</th></tr>
+        <tr><td>Embedded White-Label Agents</td><td>Mar 10, 2026</td><td>Embedded</td><td><span class="tag-pill blue">In Dev</span></td></tr>
+        <tr><td>FedRAMP Moderate</td><td>Mar 31, 2026</td><td>Enterprise</td><td><span class="tag-pill orange">In Audit</span></td></tr>
+        <tr><td>NL Recipe Builder</td><td>Apr 2026</td><td>All Plans</td><td><span class="tag-pill purple">Planning</span></td></tr>
+        <tr><td>AI Marketplace Discovery</td><td>May 2026</td><td>All Plans</td><td><span class="tag-pill purple">Planning</span></td></tr>
+        <tr><td>Cross-Workspace Sharing</td><td>Jun 2026</td><td>Enterprise</td><td><span class="tag-pill purple">Planning</span></td></tr>
+    </table>
+</div>
+
+<footer>Workato Partner Connect &nbsp;·&nbsp; February 2026 Product Brief &nbsp;·&nbsp; Confidential — For Partner Use Only</footer>
+
+</div>
+<script>
+function go(id){
+    document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+    document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    const tabs=['t1','t2','t3','t4','t5'];
+    const idx=tabs.indexOf(id);
+    if(idx>=0)document.querySelectorAll('.tbtn')[idx].classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

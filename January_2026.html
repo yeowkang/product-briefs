@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workato Product Brief — January 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--teal:#27989F;--teal-lt:#3FB8C0;--teal-dk:#065F69;--card:#FAFAFA;--border:rgba(39,152,159,.2);--t1:#1A1A1A;--t2:#4A4A4A;--hl:rgba(39,152,159,.08);--ok:#10B981;--warn:#F59E0B;--err:#EF4444;--info:#06B6D4;--purp:#8B5CF6;--ora:#EA580C;--ind:#4F46E5}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff,#f5f5f5);color:var(--t1);min-height:100vh;font-size:16px;line-height:1.7}
+        .ctr{max-width:1100px;margin:0 auto;padding:30px 20px}
+        header{text-align:center;margin-bottom:28px;padding:38px 28px;background:linear-gradient(135deg,var(--teal-dk),var(--teal) 60%,var(--teal-lt));border-radius:16px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(39,152,159,.2)}
+        header::before{content:'';position:absolute;top:-50px;right:-50px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.06)}
+        header *{position:relative;z-index:1}
+        header h1{font-size:2.2em;font-weight:700;color:#fff;margin-bottom:6px}
+        header .sub{font-size:1.05em;color:rgba(255,255,255,.9);font-weight:300}
+        header .tag{display:inline-block;margin-top:14px;padding:10px 24px;background:rgba(255,255,255,.15);border-radius:8px;color:#fff;font-size:.9em}
+        .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px;margin-bottom:24px;position:sticky;top:0;z-index:10}
+        .tbtn{flex:1;min-width:80px;padding:10px 5px;border:none;background:0;color:var(--t2);border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.85em;font-weight:500;transition:.2s;text-align:center}
+        .tbtn:hover{background:var(--hl);color:var(--teal-dk)}
+        .tbtn.on{background:var(--teal);color:#fff;font-weight:600}
+        .tp{display:none}.tp.on{display:block}
+        h2{font-size:1.45em;font-weight:600;color:var(--teal-dk);margin:28px 0 14px}
+        h3{font-size:1.08em;font-weight:600;color:var(--teal);margin:22px 0 8px;border-left:4px solid var(--teal);padding-left:12px}
+        h4{font-size:1em;font-weight:600;margin:14px 0 6px}
+        p{color:var(--t2);margin-bottom:10px}
+        ul,ol{color:var(--t2);padding-left:22px;margin-bottom:10px}
+        li{margin-bottom:5px}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0}
+        .scard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0;border-left:4px solid var(--teal)}
+        .br{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+        .b{display:inline-block;padding:4px 12px;border-radius:14px;font-size:.74em;font-weight:600}
+        .b-new{background:#e0f2f1;color:var(--teal-dk)}.b-imp{background:#e8eaf6;color:#283593}
+        .b-fix{background:#fff3e0;color:#e65100}.b-dep{background:#e8f5e9;color:#2e7d32}
+        .note{background:#fff8e1;border:1px solid #ffecb3;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .note strong{color:#f57f17}
+        .tip{background:#e8f5e9;border:1px solid #c8e6c9;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .tip strong{color:#2e7d32}
+        .highlight{background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .highlight strong{color:#1565c0}
+        table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.88em}
+        th{text-align:left;padding:10px 12px;background:#f0f0f0;border-bottom:2px solid #ddd;font-size:.78em;font-weight:600;color:#555}
+        td{padding:10px 12px;border-bottom:1px solid #eee;vertical-align:top}
+        .sl{font-size:.78em;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin:16px 0 4px}
+        .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+        .metric{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;border-left:4px solid var(--teal)}
+        .metric .val{font-size:2em;font-weight:700;color:var(--teal-dk);line-height:1.1}
+        .metric .lbl{font-size:.78em;color:var(--t2);margin-top:4px}
+        .metric .chg{font-size:.82em;font-weight:600;margin-top:6px}
+        .chg.up{color:var(--ok)}.chg.down{color:var(--err)}.chg.flat{color:var(--warn)}
+        .acc{margin:14px 0}
+        .acc-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+        .acc-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--card);cursor:pointer;user-select:none;transition:.2s}
+        .acc-header:hover{background:var(--hl)}
+        .acc-header h4{margin:0;font-size:.95em;color:var(--teal-dk)}
+        .acc-arrow{font-size:1.1em;color:var(--teal);transition:transform .2s}
+        .acc-item.open .acc-arrow{transform:rotate(180deg)}
+        .acc-body{display:none;padding:18px;background:#fff;border-top:1px solid var(--border)}
+        .acc-item.open .acc-body{display:block}
+        .tag-pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.74em;font-weight:600;margin:2px}
+        .tag-pill.green{background:#e8f5e9;color:#2e7d32}
+        .tag-pill.blue{background:#e3f2fd;color:#1565c0}
+        .tag-pill.orange{background:#fff3e0;color:#e65100}
+        .tag-pill.purple{background:#ede7f6;color:#4527a0}
+        footer{text-align:center;margin-top:50px;padding:28px 20px;border-top:1px solid var(--border);color:var(--t2);font-size:.82em}
+        @media(max-width:768px){.g2,.g3{grid-template-columns:1fr}header h1{font-size:1.6em}.tbtn{font-size:.85em;min-width:55px;padding:8px 3px}.ctr{padding:14px 10px}}
+    </style>
+</head>
+<body>
+<div class="ctr">
+
+<header>
+    <h1>Workato Product Brief</h1>
+    <p class="sub">Platform updates, new features, and partner highlights</p>
+    <span class="tag">January 2026 &nbsp;·&nbsp; Partner Connect Edition</span>
+</header>
+
+<div class="tabs">
+    <button class="tbtn on" onclick="go('t1')">Highlights</button>
+    <button class="tbtn" onclick="go('t2')">New Features</button>
+    <button class="tbtn" onclick="go('t3')">Improvements</button>
+    <button class="tbtn" onclick="go('t4')">Partner Updates</button>
+    <button class="tbtn" onclick="go('t5')">Roadmap</button>
+</div>
+
+<!-- T1 — HIGHLIGHTS -->
+<div id="t1" class="tp on">
+    <h2>January 2026 Highlights</h2>
+    <p>Welcome to the first product brief of 2026. This month we are shipping three major platform capabilities, expanding our connector library by 14 new integrations, and launching the Partner AI Accelerator Program.</p>
+
+    <div class="g3" style="margin:20px 0">
+        <div class="metric"><div class="val">14</div><div class="lbl">New Connectors</div><div class="chg up">↑ 40% vs last month</div></div>
+        <div class="metric"><div class="val">3</div><div class="lbl">Major Features Shipped</div><div class="chg flat">On schedule</div></div>
+        <div class="metric"><div class="val">99.97%</div><div class="lbl">Platform Uptime</div><div class="chg up">↑ 0.02% vs Dec</div></div>
+    </div>
+
+    <h3>Top 3 Things to Know This Month</h3>
+    <div class="scard">
+        <h4>1. Agentic Workflow Engine — Now Generally Available</h4>
+        <p>The Agentic Workflow Engine (AWE) exits beta and is now available to all customers on Enterprise and above plans. AWE enables AI agents to autonomously plan, execute, and adapt multi-step workflows without hardcoded logic. Early access customers reported a <strong>62% reduction in workflow build time</strong> for complex automation scenarios.</p>
+        <div class="br"><span class="b b-new">New</span><span class="b b-dep">Enterprise+</span></div>
+    </div>
+    <div class="scard">
+        <h4>2. MCP Server Templates Library</h4>
+        <p>Partners can now access a curated library of 18 pre-built MCP server templates covering the most common enterprise use cases — Account Intelligence, HR Onboarding, IT Helpdesk, and more. Templates are fully customizable and deployable in under 30 minutes.</p>
+        <div class="br"><span class="b b-new">New</span><span class="b b-dep">All Plans</span></div>
+    </div>
+    <div class="scard">
+        <h4>3. Real-Time Audit Log Streaming</h4>
+        <p>Enterprise customers can now stream audit logs in real time to their SIEM of choice (Splunk, Datadog, Microsoft Sentinel). Log events include recipe executions, user actions, connection changes, and admin events — with sub-second latency.</p>
+        <div class="br"><span class="b b-new">New</span><span class="b b-dep">Enterprise</span></div>
+    </div>
+
+    <h3>Platform Metrics — January 2026</h3>
+    <table>
+        <tr><th>Metric</th><th>January 2026</th><th>December 2025</th><th>Change</th></tr>
+        <tr><td>Active Recipes</td><td>4,820,000</td><td>4,610,000</td><td style="color:var(--ok)">+4.6%</td></tr>
+        <tr><td>Jobs Processed / Day</td><td>1.2B</td><td>1.1B</td><td style="color:var(--ok)">+9.1%</td></tr>
+        <tr><td>New Connectors</td><td>14</td><td>10</td><td style="color:var(--ok)">+40%</td></tr>
+        <tr><td>Avg. Recipe Build Time</td><td>18 min</td><td>22 min</td><td style="color:var(--ok)">-18%</td></tr>
+        <tr><td>Support CSAT</td><td>4.8 / 5.0</td><td>4.7 / 5.0</td><td style="color:var(--ok)">+0.1</td></tr>
+    </table>
+</div>
+
+<!-- T2 — NEW FEATURES -->
+<div id="t2" class="tp">
+    <h2>New Features</h2>
+    <p>All features listed below are live as of January 6, 2026 unless otherwise noted.</p>
+
+    <h3>Agentic Workflow Engine (AWE)</h3>
+    <div class="card">
+        <p>AWE introduces a new recipe type — <strong>Agent Recipes</strong> — that behave fundamentally differently from standard recipes. Instead of following a fixed trigger-action sequence, an agent recipe receives a goal and autonomously determines which tools to call, in what order, and how to handle exceptions.</p>
+        <ul>
+            <li>Supports up to 50 tool calls per agent execution</li>
+            <li>Built-in memory context window (up to 128k tokens)</li>
+            <li>Human-in-the-loop checkpoints configurable at any step</li>
+            <li>Full audit trail of every decision the agent makes</li>
+            <li>Compatible with all existing Workato connectors as tools</li>
+        </ul>
+        <div class="note"><strong>⚠️ Note:</strong> Agent Recipes count differently toward job limits. Each tool call within an agent execution is counted as 0.1 jobs. See billing documentation for full details.</div>
+    </div>
+
+    <h3>MCP Server Templates Library</h3>
+    <div class="card">
+        <p>18 new templates are available in the MCP Template Gallery, organized by use case:</p>
+        <div class="g2">
+            <div>
+                <div class="sl">Sales & Revenue</div>
+                <ul>
+                    <li>Account Intelligence Hub</li>
+                    <li>Deal Room Assistant</li>
+                    <li>Renewal Risk Monitor</li>
+                    <li>Pipeline Forecaster</li>
+                </ul>
+            </div>
+            <div>
+                <div class="sl">Operations & IT</div>
+                <ul>
+                    <li>IT Helpdesk Triage</li>
+                    <li>Incident Commander</li>
+                    <li>Change Management Bot</li>
+                    <li>Asset Inventory Tracker</li>
+                </ul>
+            </div>
+            <div>
+                <div class="sl">HR & People</div>
+                <ul>
+                    <li>Employee Onboarding Guide</li>
+                    <li>PTO & Leave Assistant</li>
+                    <li>Performance Review Prep</li>
+                </ul>
+            </div>
+            <div>
+                <div class="sl">Finance</div>
+                <ul>
+                    <li>Invoice Approvals</li>
+                    <li>Budget Variance Reporter</li>
+                    <li>Vendor Risk Checker</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <h3>Real-Time Audit Log Streaming</h3>
+    <div class="card">
+        <p>Configurable via <strong>Settings → Security → Audit Log Streaming</strong>. Supported destinations:</p>
+        <table>
+            <tr><th>Destination</th><th>Protocol</th><th>Auth Method</th><th>Status</th></tr>
+            <tr><td>Splunk HEC</td><td>HTTPS</td><td>Token</td><td><span class="tag-pill green">GA</span></td></tr>
+            <tr><td>Datadog Logs</td><td>HTTPS</td><td>API Key</td><td><span class="tag-pill green">GA</span></td></tr>
+            <tr><td>Microsoft Sentinel</td><td>Azure Event Hub</td><td>Connection String</td><td><span class="tag-pill green">GA</span></td></tr>
+            <tr><td>AWS CloudWatch</td><td>Kinesis Firehose</td><td>IAM Role</td><td><span class="tag-pill blue">Beta</span></td></tr>
+            <tr><td>Elastic SIEM</td><td>Logstash</td><td>API Key</td><td><span class="tag-pill orange">Coming Q1</span></td></tr>
+        </table>
+    </div>
+
+    <h3>Additional New Features</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Smart Connector Suggestions</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>When building a recipe, Workato now suggests the most likely next connector based on your current recipe context and anonymized usage patterns from similar recipes across the platform. Suggestions appear inline in the recipe editor with a one-click insert.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Bulk Recipe Migration Tool</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Migrate up to 500 recipes between workspaces or environments in a single operation. Supports dependency mapping, connection re-linking, and a dry-run mode to preview changes before committing. Available under <strong>Tools → Workspace Migration</strong>.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Recipe Version Diffing</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Compare any two versions of a recipe side-by-side with a color-coded diff view. Added steps are highlighted in green, removed steps in red, and modified steps in amber. Accessible from the recipe version history panel.</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- T3 — IMPROVEMENTS -->
+<div id="t3" class="tp">
+    <h2>Improvements & Fixes</h2>
+    <p>Performance improvements, bug fixes, and connector updates shipped in January 2026.</p>
+
+    <h3>Performance Improvements</h3>
+    <table>
+        <tr><th>Area</th><th>Improvement</th><th>Impact</th></tr>
+        <tr><td>Recipe Engine</td><td>Reduced cold-start latency by 35%</td><td>Faster trigger response for low-frequency recipes</td></tr>
+        <tr><td>Data Tables</td><td>Query performance improved 2.4x for tables over 1M rows</td><td>Faster lookups in high-volume automation</td></tr>
+        <tr><td>Recipe Editor</td><td>Initial load time reduced from 4.2s to 1.8s</td><td>Faster recipe building experience</td></tr>
+        <tr><td>Job History</td><td>Pagination now loads 3x faster on large workspaces</td><td>Easier debugging on busy workspaces</td></tr>
+        <tr><td>API Platform</td><td>Throughput increased to 10,000 req/min per endpoint</td><td>Higher capacity for API-triggered recipes</td></tr>
+    </table>
+
+    <h3>Bug Fixes</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Salesforce Connector — Bulk Upsert Retry Logic</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Fixed an issue where bulk upsert operations to Salesforce would not retry correctly on rate limit errors (429), causing jobs to fail instead of queuing. Affected customers with high-volume Salesforce sync recipes on batches over 200 records.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">Salesforce Connector v5.2.1</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Webhook Trigger — Duplicate Event Processing</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Resolved a race condition in the webhook trigger that could cause the same event to be processed twice when received within a 50ms window. This was most commonly observed with Stripe and Shopify webhook sources.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">Core Platform</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Formula Mode — Date Parsing Edge Case</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Fixed a formula parsing bug where dates in the format <code>DD/MM/YYYY</code> were being incorrectly interpreted as <code>MM/DD/YYYY</code> when the day value was 12 or below. Affected recipes using the <code>.to_date</code> formula with European-format date strings.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">Formula Engine</span></div></div>
+        </div>
+    </div>
+
+    <h3>Connector Updates</h3>
+    <table>
+        <tr><th>Connector</th><th>Version</th><th>Changes</th></tr>
+        <tr><td>Salesforce</td><td>v5.2.1</td><td>Bulk upsert fix, Flow trigger support, new Opportunity fields</td></tr>
+        <tr><td>Microsoft Teams</td><td>v4.1.0</td><td>Adaptive Cards v2 support, new meeting transcript action</td></tr>
+        <tr><td>ServiceNow</td><td>v3.8.2</td><td>Washington DC release compatibility, new CMDB actions</td></tr>
+        <tr><td>Workday</td><td>v2.5.0</td><td>HCM 2026.1 API support, new hire trigger improvements</td></tr>
+        <tr><td>NetSuite</td><td>v6.0.0</td><td>REST API migration complete, OAuth 2.0 only (SOAP deprecated)</td></tr>
+        <tr><td>Slack</td><td>v5.0.1</td><td>New canvas block actions, socket mode stability fixes</td></tr>
+    </table>
+
+    <div class="note"><strong>⚠️ NetSuite SOAP Deprecation:</strong> The NetSuite SOAP-based connector (v5.x and below) will be fully retired on March 31, 2026. All customers must migrate to the NetSuite REST connector (v6.0.0) before this date. Migration guide available in the documentation portal.</div>
+</div>
+
+<!-- T4 — PARTNER UPDATES -->
+<div id="t4" class="tp">
+    <h2>Partner Updates</h2>
+    <p>Program news, enablement resources, and go-to-market updates for Workato partners.</p>
+
+    <h3>Partner AI Accelerator Program — Now Open</h3>
+    <div class="scard">
+        <p>The <strong>Partner AI Accelerator Program</strong> is now accepting applications for Q1 2026 cohort. Selected partners receive:</p>
+        <ul>
+            <li>Dedicated AI solution engineer for 90 days</li>
+            <li>$25,000 in Workato platform credits for customer demos and POCs</li>
+            <li>Early access to unreleased AI features (under NDA)</li>
+            <li>Co-marketing opportunities including joint case studies and webinars</li>
+            <li>Priority placement in the Workato Partner Marketplace</li>
+        </ul>
+        <div class="tip"><strong>✅ How to apply:</strong> Submit your application via the Partner Portal by January 31, 2026. Cohort starts February 10, 2026. Limited to 20 partners.</div>
+    </div>
+
+    <h3>New Certifications Available</h3>
+    <table>
+        <tr><th>Certification</th><th>Level</th><th>Available</th><th>Duration</th></tr>
+        <tr><td>Workato Agentic AI Designer</td><td>Professional</td><td>Jan 15, 2026</td><td>4 hours</td></tr>
+        <tr><td>MCP Server Architecture</td><td>Advanced</td><td>Jan 20, 2026</td><td>6 hours</td></tr>
+        <tr><td>Enterprise Security & Compliance</td><td>Professional</td><td>Feb 1, 2026</td><td>3 hours</td></tr>
+        <tr><td>Workato Automation Pro (Renewal)</td><td>Associate</td><td>Now</td><td>1 hour</td></tr>
+    </table>
+
+    <h3>Partner Portal Enhancements</h3>
+    <div class="card">
+        <p>The Partner Portal received a significant update this month:</p>
+        <ul>
+            <li><strong>Deal Registration 2.0</strong> — New deal registration flow with automated conflict checks and faster approval (target: 24 hours vs previous 72 hours)</li>
+            <li><strong>Co-Sell Dashboard</strong> — Track all active co-sell opportunities with Workato's sales team in one view</li>
+            <li><strong>Asset Library</strong> — New searchable library of 200+ sales and marketing assets, battle cards, and demo scripts</li>
+            <li><strong>Partner Scorecard</strong> — Live view of your partner tier metrics, certifications, and pipeline contribution</li>
+        </ul>
+    </div>
+
+    <h3>Go-to-Market Focus: Q1 2026</h3>
+    <div class="g2">
+        <div class="scard">
+            <h4>Primary Motion: AI Transformation</h4>
+            <p>Lead with the Agentic Workflow Engine and MCP capabilities. Target CIOs and CTOs with the "AI-ready integration platform" narrative. Use the Account Intelligence Hub demo as the primary hook.</p>
+            <div class="br"><span class="b b-new">Priority</span></div>
+        </div>
+        <div class="scard">
+            <h4>Secondary Motion: Cloud Migration</h4>
+            <p>Capitalize on legacy middleware retirements (MuleSoft, Informatica PowerCenter). Use the Bulk Recipe Migration Tool as a key enabler for new logo acquisition from competing platforms.</div>
+        </div>
+    </div>
+</div>
+
+<!-- T5 — ROADMAP -->
+<div id="t5" class="tp">
+    <h2>Roadmap Preview</h2>
+    <p>What is coming in Q1 2026. All dates and features are subject to change.</p>
+
+    <div class="note"><strong>⚠️ Confidential:</strong> Roadmap information is for partner use only and should not be shared externally without written approval from your Workato partner manager.</div>
+
+    <h3>February 2026</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Multi-Agent Orchestration (Beta)</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Coordinate multiple AI agents working in parallel or sequence within a single workflow. Each agent has its own goal, tool set, and memory context. A supervisor agent monitors progress and handles exceptions across the fleet. Target: Feb 14, 2026.</p><div class="br"><span class="b b-new">Beta</span><span class="b b-dep">Enterprise+</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Workato Copilot — Recipe Explainer</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Ask Workato Copilot to explain what any recipe does in plain English. The explanation includes the business purpose, step-by-step logic, and any error handling. Useful for onboarding new team members and documentation generation. Target: Feb 20, 2026.</p><div class="br"><span class="b b-new">New</span><span class="b b-dep">All Plans</span></div></div>
+        </div>
+    </div>
+
+    <h3>March 2026</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Workato Embedded — White-Label AI Agents</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>ISV partners building on Workato Embedded can now expose AI agents directly inside their own product UI — branded entirely as their own. End users interact with the agent through the ISV's interface; Workato powers the backend. Target: March 10, 2026.</p><div class="br"><span class="b b-dep">Embedded Partners</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Compliance Pack: FedRAMP Moderate</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Workato will achieve FedRAMP Moderate Authorization in March 2026, unlocking U.S. federal and SLED market opportunities for partners. This includes dedicated GovCloud infrastructure, FIPS 140-2 encryption, and continuous monitoring compliance. Target: March 31, 2026.</p><div class="br"><span class="b b-new">Compliance</span></div></div>
+        </div>
+    </div>
+
+    <h3>Roadmap Summary Table</h3>
+    <table>
+        <tr><th>Feature</th><th>Target Date</th><th>Plans</th><th>Status</th></tr>
+        <tr><td>Multi-Agent Orchestration</td><td>Feb 14, 2026</td><td>Enterprise+</td><td><span class="tag-pill blue">Beta</span></td></tr>
+        <tr><td>Copilot Recipe Explainer</td><td>Feb 20, 2026</td><td>All Plans</td><td><span class="tag-pill blue">In Dev</span></td></tr>
+        <tr><td>Embedded White-Label Agents</td><td>Mar 10, 2026</td><td>Embedded</td><td><span class="tag-pill blue">In Dev</span></td></tr>
+        <tr><td>FedRAMP Moderate Authorization</td><td>Mar 31, 2026</td><td>Enterprise</td><td><span class="tag-pill orange">In Audit</span></td></tr>
+        <tr><td>Elastic SIEM Audit Streaming</td><td>Mar 15, 2026</td><td>Enterprise</td><td><span class="tag-pill blue">In Dev</span></td></tr>
+    </table>
+</div>
+
+<footer>Workato Partner Connect &nbsp;·&nbsp; January 2026 Product Brief &nbsp;·&nbsp; Confidential — For Partner Use Only</footer>
+
+</div>
+<script>
+function go(id){
+    document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+    document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    const tabs=['t1','t2','t3','t4','t5'];
+    const idx=tabs.indexOf(id);
+    if(idx>=0)document.querySelectorAll('.tbtn')[idx].classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

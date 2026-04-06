@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workato Product Brief — March 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--teal:#27989F;--teal-lt:#3FB8C0;--teal-dk:#065F69;--card:#FAFAFA;--border:rgba(39,152,159,.2);--t1:#1A1A1A;--t2:#4A4A4A;--hl:rgba(39,152,159,.08);--ok:#10B981;--warn:#F59E0B;--err:#EF4444;--info:#06B6D4;--purp:#8B5CF6;--ora:#EA580C;--ind:#4F46E5}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff,#f5f5f5);color:var(--t1);min-height:100vh;font-size:16px;line-height:1.7}
+        .ctr{max-width:1100px;margin:0 auto;padding:30px 20px}
+        header{text-align:center;margin-bottom:28px;padding:38px 28px;background:linear-gradient(135deg,var(--teal-dk),var(--teal) 60%,var(--teal-lt));border-radius:16px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(39,152,159,.2)}
+        header::before{content:'';position:absolute;top:-50px;right:-50px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.06)}
+        header *{position:relative;z-index:1}
+        header h1{font-size:2.2em;font-weight:700;color:#fff;margin-bottom:6px}
+        header .sub{font-size:1.05em;color:rgba(255,255,255,.9);font-weight:300}
+        header .tag{display:inline-block;margin-top:14px;padding:10px 24px;background:rgba(255,255,255,.15);border-radius:8px;color:#fff;font-size:.9em}
+        .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px;margin-bottom:24px;position:sticky;top:0;z-index:10}
+        .tbtn{flex:1;min-width:80px;padding:10px 5px;border:none;background:0;color:var(--t2);border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.85em;font-weight:500;transition:.2s;text-align:center}
+        .tbtn:hover{background:var(--hl);color:var(--teal-dk)}
+        .tbtn.on{background:var(--teal);color:#fff;font-weight:600}
+        .tp{display:none}.tp.on{display:block}
+        h2{font-size:1.45em;font-weight:600;color:var(--teal-dk);margin:28px 0 14px}
+        h3{font-size:1.08em;font-weight:600;color:var(--teal);margin:22px 0 8px;border-left:4px solid var(--teal);padding-left:12px}
+        h4{font-size:1em;font-weight:600;margin:14px 0 6px}
+        p{color:var(--t2);margin-bottom:10px}
+        ul,ol{color:var(--t2);padding-left:22px;margin-bottom:10px}
+        li{margin-bottom:5px}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0}
+        .scard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0;border-left:4px solid var(--teal)}
+        .br{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+        .b{display:inline-block;padding:4px 12px;border-radius:14px;font-size:.74em;font-weight:600}
+        .b-new{background:#e0f2f1;color:var(--teal-dk)}.b-imp{background:#e8eaf6;color:#283593}
+        .b-fix{background:#fff3e0;color:#e65100}.b-dep{background:#e8f5e9;color:#2e7d32}
+        .note{background:#fff8e1;border:1px solid #ffecb3;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .note strong{color:#f57f17}
+        .tip{background:#e8f5e9;border:1px solid #c8e6c9;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .tip strong{color:#2e7d32}
+        .highlight{background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:14px 16px;margin:12px 0}
+        .highlight strong{color:#1565c0}
+        table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.88em}
+        th{text-align:left;padding:10px 12px;background:#f0f0f0;border-bottom:2px solid #ddd;font-size:.78em;font-weight:600;color:#555}
+        td{padding:10px 12px;border-bottom:1px solid #eee;vertical-align:top}
+        .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+        .metric{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;border-left:4px solid var(--teal)}
+        .metric .val{font-size:2em;font-weight:700;color:var(--teal-dk);line-height:1.1}
+        .metric .lbl{font-size:.78em;color:var(--t2);margin-top:4px}
+        .metric .chg{font-size:.82em;font-weight:600;margin-top:6px}
+        .chg.up{color:var(--ok)}.chg.down{color:var(--err)}.chg.flat{color:var(--warn)}
+        .acc{margin:14px 0}
+        .acc-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+        .acc-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--card);cursor:pointer;user-select:none;transition:.2s}
+        .acc-header:hover{background:var(--hl)}
+        .acc-header h4{margin:0;font-size:.95em;color:var(--teal-dk)}
+        .acc-arrow{font-size:1.1em;color:var(--teal);transition:transform .2s}
+        .acc-item.open .acc-arrow{transform:rotate(180deg)}
+        .acc-body{display:none;padding:18px;background:#fff;border-top:1px solid var(--border)}
+        .acc-item.open .acc-body{display:block}
+        .tag-pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.74em;font-weight:600;margin:2px}
+        .tag-pill.green{background:#e8f5e9;color:#2e7d32}
+        .tag-pill.blue{background:#e3f2fd;color:#1565c0}
+        .tag-pill.orange{background:#fff3e0;color:#e65100}
+        .tag-pill.purple{background:#ede7f6;color:#4527a0}
+        .tag-pill.red{background:#ffebee;color:#b71c1c}
+        footer{text-align:center;margin-top:50px;padding:28px 20px;border-top:1px solid var(--border);color:var(--t2);font-size:.82em}
+        @media(max-width:768px){.g2,.g3{grid-template-columns:1fr}header h1{font-size:1.6em}.tbtn{font-size:.85em;min-width:55px;padding:8px 3px}.ctr{padding:14px 10px}}
+    </style>
+</head>
+<body>
+<div class="ctr">
+
+<header>
+    <h1>Workato Product Brief</h1>
+    <p class="sub">Platform updates, new features, and partner highlights</p>
+    <span class="tag">March 2026 &nbsp;·&nbsp; Partner Connect Edition</span>
+</header>
+
+<div class="tabs">
+    <button class="tbtn on" onclick="go('t1')">Highlights</button>
+    <button class="tbtn" onclick="go('t2')">New Features</button>
+    <button class="tbtn" onclick="go('t3')">Improvements</button>
+    <button class="tbtn" onclick="go('t4')">Partner Updates</button>
+    <button class="tbtn" onclick="go('t5')">Roadmap</button>
+</div>
+
+<!-- T1 — HIGHLIGHTS -->
+<div id="t1" class="tp on">
+    <h2>March 2026 Highlights</h2>
+    <p>March is our biggest release month of Q1. Workato achieves FedRAMP Moderate Authorization, ships Embedded White-Label Agents for ISV partners, and launches the Natural Language Recipe Builder in early access. We also hit a major platform milestone: <strong>5 billion jobs processed in a single day</strong> for the first time.</p>
+
+    <div class="g3" style="margin:20px 0">
+        <div class="metric"><div class="val">5B</div><div class="lbl">Jobs in Single Day (Record)</div><div class="chg up">New all-time high</div></div>
+        <div class="metric"><div class="val">3</div><div class="lbl">Major Features Shipped</div><div class="chg up">On schedule</div></div>
+        <div class="metric"><div class="val">FedRAMP</div><div class="lbl">Moderate Authorized</div><div class="chg up">March 28</div></div>
+    </div>
+
+    <h3>Top 3 Things to Know This Month</h3>
+    <div class="scard">
+        <h4>1. FedRAMP Moderate Authorization Achieved</h4>
+        <p>Workato received FedRAMP Moderate Authorization on March 28, 2026. This makes Workato one of the only enterprise automation platforms authorized at this level, opening the U.S. federal, state, and local government market to partners. GovCloud is live with dedicated infrastructure in US-East and US-West regions.</p>
+        <div class="br"><span class="b b-new">Milestone</span><span class="b b-dep">Enterprise</span></div>
+    </div>
+    <div class="scard">
+        <h4>2. Embedded White-Label Agents — Generally Available</h4>
+        <p>ISV partners can now embed fully branded AI agents inside their own product UI. The Agent SDK supports React, Vue, and plain JavaScript. End users interact with the agent as if it is a native feature of the ISV's product — Workato is the invisible runtime powering it.</p>
+        <div class="br"><span class="b b-new">GA</span><span class="b b-dep">Embedded Partners</span></div>
+    </div>
+    <div class="scard">
+        <h4>3. Natural Language Recipe Builder — Early Access</h4>
+        <p>Describe a workflow in plain English and Workato generates a complete recipe. "When a new deal is closed in Salesforce, create a project in Asana and notify the team in Slack" produces a working 3-step recipe with data mappings pre-filled. Early access open to all customers — enable under <strong>Settings → Labs</strong>.</p>
+        <div class="br"><span class="b b-new">Early Access</span><span class="b b-dep">All Plans</span></div>
+    </div>
+
+    <h3>Platform Metrics — March 2026</h3>
+    <table>
+        <tr><th>Metric</th><th>March 2026</th><th>February 2026</th><th>Change</th></tr>
+        <tr><td>Active Recipes</td><td>5,310,000</td><td>5,040,000</td><td style="color:var(--ok)">+5.4%</td></tr>
+        <tr><td>Peak Jobs / Day</td><td>5.0B (record)</td><td>1.28B (avg)</td><td style="color:var(--ok)">Record</td></tr>
+        <tr><td>New Connectors</td><td>11</td><td>9</td><td style="color:var(--ok)">+22%</td></tr>
+        <tr><td>NL Recipe Builder Recipes</td><td>12,400</td><td>—</td><td style="color:var(--ok)">New</td></tr>
+        <tr><td>FedRAMP Authorized</td><td>Yes</td><td>No</td><td style="color:var(--ok)">Achieved</td></tr>
+    </table>
+</div>
+
+<!-- T2 — NEW FEATURES -->
+<div id="t2" class="tp">
+    <h2>New Features</h2>
+    <p>All features listed below are live as of March 10, 2026 unless otherwise noted.</p>
+
+    <h3>Embedded White-Label Agents</h3>
+    <div class="card">
+        <p>The Embedded Agent SDK enables ISV partners to surface Workato-powered AI agents natively inside their product. Key capabilities:</p>
+        <ul>
+            <li><strong>Agent Widget</strong> — Drop-in chat component (React/Vue/JS) that connects to a Workato MCP server under the hood</li>
+            <li><strong>Custom Branding</strong> — Full CSS theming, custom agent name, avatar, and welcome message</li>
+            <li><strong>Context Injection</strong> — Pass user context (account ID, role, session) into the agent at runtime without exposing it to the end user</li>
+            <li><strong>Conversation Persistence</strong> — Optional conversation history storage per end user</li>
+            <li><strong>Observability</strong> — ISVs see all agent activity in their Workato workspace; end users only see the conversation</li>
+        </ul>
+        <div class="tip"><strong>✅ Getting started:</strong> Install via <code>npm install @workato/agent-sdk</code>. Full documentation and React quickstart available in the Embedded Developer Portal.</div>
+    </div>
+
+    <h3>Natural Language Recipe Builder</h3>
+    <div class="card">
+        <p>The NL Recipe Builder accepts a plain-English workflow description and generates a complete recipe. How it works:</p>
+        <ol>
+            <li>You type a description: <em>"When a support ticket is resolved in Zendesk, update the account health score in Salesforce and send a CSAT survey via email"</em></li>
+            <li>Workato identifies the connectors needed (Zendesk, Salesforce, Email)</li>
+            <li>A draft recipe is generated with trigger, actions, and data mappings pre-filled</li>
+            <li>You review, adjust, and activate — typically in under 5 minutes</li>
+        </ol>
+        <div class="note"><strong>⚠️ Early Access limitations:</strong> Maximum 5 steps per generated recipe. Complex conditional logic and loops require manual editing. Accuracy varies by connector — Salesforce, Slack, Jira, and HubSpot have the highest generation quality.</div>
+    </div>
+
+    <h3>FedRAMP GovCloud</h3>
+    <div class="card">
+        <p>Workato GovCloud is a dedicated environment for U.S. government and regulated industry customers:</p>
+        <table>
+            <tr><th>Capability</th><th>Detail</th></tr>
+            <tr><td>Authorization Level</td><td>FedRAMP Moderate</td></tr>
+            <tr><td>Infrastructure</td><td>AWS GovCloud (US-East, US-West) — isolated from commercial</td></tr>
+            <tr><td>Encryption</td><td>FIPS 140-2 validated (data at rest and in transit)</td></tr>
+            <tr><td>Access Control</td><td>PIV/CAC smart card support, US-persons-only admin access</td></tr>
+            <tr><td>Audit Logging</td><td>Immutable audit logs, 7-year retention</td></tr>
+            <tr><td>Connectors Available</td><td>180 of 1,200+ (FedRAMP-compatible connectors only)</td></tr>
+        </table>
+        <div class="highlight"><strong>For partners:</strong> Partner enablement materials, SLED-focused sales plays, and a GovCloud demo environment are now available in the Partner Portal under <strong>Programs → Federal & SLED</strong>.</div>
+    </div>
+
+    <h3>Additional New Features</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Recipe Templates — Community Contributions</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Partners and customers can now publish recipe templates to the Workato Marketplace directly from their workspace. Submissions go through an automated quality check (lint, security scan, documentation completeness) and a 48-hour review. Approved templates earn the publisher a revenue share for each installation. Program details in the Marketplace Publisher Guide.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Workato Observe — Unified Monitoring Dashboard</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>A new workspace-level monitoring dashboard aggregates recipe health, job error rates, connection status, and SLA compliance into a single view. Configurable alerts via email, Slack, or PagerDuty. Custom dashboards can be pinned per team. Available under <strong>Monitor → Workato Observe</strong>.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Secrets Manager Integration (HashiCorp Vault & AWS Secrets Manager)</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Workato connections can now reference secrets stored in HashiCorp Vault or AWS Secrets Manager directly — credentials are never stored in Workato. Dynamic secret rotation is supported: if a credential rotates in the vault, connected recipes automatically pick up the new value without interruption. Enterprise plan only.</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- T3 — IMPROVEMENTS -->
+<div id="t3" class="tp">
+    <h2>Improvements & Fixes</h2>
+
+    <h3>Performance Improvements</h3>
+    <table>
+        <tr><th>Area</th><th>Improvement</th><th>Impact</th></tr>
+        <tr><td>Multi-Agent Fleet</td><td>Agent-to-agent handoff latency reduced by 45%</td><td>Faster fleet execution for complex orchestrations</td></tr>
+        <tr><td>MCP Server</td><td>Tool registration time reduced from 8s to 1.2s</td><td>Faster MCP server startup and reconnection</td></tr>
+        <tr><td>API Platform</td><td>Response caching added for read-only endpoints</td><td>Up to 10x faster repeated API calls</td></tr>
+        <tr><td>Job Monitor</td><td>Live job streaming now supports 500 concurrent jobs (up from 50)</td><td>Better visibility for high-throughput workspaces</td></tr>
+    </table>
+
+    <h3>Bug Fixes</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>NetSuite REST Connector — Custom Fields Not Mapping</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Following the NetSuite SOAP-to-REST migration in January, some customers reported custom fields on Sales Orders and Vendor Bills not appearing in the field mapper. This was caused by a schema caching issue on first connection. Fixed in v6.0.2 — refresh your NetSuite connection to pull the updated schema.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">NetSuite Connector v6.0.2</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Agent Recipes — Memory Context Window Truncation</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Agent recipes using the 128k context window were incorrectly truncating conversation history at 64k tokens due to a configuration error. Affected agents were losing earlier context in long-running conversations. Fixed in the AWE engine update March 5.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">AWE Engine v1.2.1</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Google Workspace — Drive Trigger Duplicate Events on Folder Rename</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Renaming a Google Drive folder was triggering the "File Changed" event for every file inside the folder, causing duplicate job executions. The trigger now correctly filters structural changes (rename, move) from content changes.</p><div class="br"><span class="b b-fix">Bug Fix</span><span class="b b-dep">Google Workspace Connector v3.9.1</span></div></div>
+        </div>
+    </div>
+
+    <h3>Connector Updates</h3>
+    <table>
+        <tr><th>Connector</th><th>Version</th><th>Changes</th></tr>
+        <tr><td>NetSuite</td><td>v6.0.2</td><td>Custom field schema fix, SuiteTax support added</td></tr>
+        <tr><td>Google Workspace</td><td>v3.9.1</td><td>Drive trigger fix, Gemini API actions added</td></tr>
+        <tr><td>SAP S/4HANA</td><td>v2.4.0</td><td>2025 FPS02 compatibility, new Plant Maintenance actions</td></tr>
+        <tr><td>Anthropic Claude</td><td>v1.5.0</td><td>Claude Sonnet 4 support, extended thinking mode, vision actions</td></tr>
+        <tr><td>OpenAI</td><td>v3.2.0</td><td>GPT-5 support, Responses API, new structured output action</td></tr>
+        <tr><td>Workday</td><td>v2.6.0</td><td>Payroll API v2, new Compensation actions, Time Tracking trigger</td></tr>
+    </table>
+
+    <div class="note"><strong>⚠️ Reminder — NetSuite SOAP Retirement:</strong> The NetSuite SOAP connector (v5.x) is retired as of March 31, 2026. Any recipes still using v5.x will stop running after this date. Check your workspace for affected recipes under <strong>Tools → Connector Audit → NetSuite</strong>.</div>
+</div>
+
+<!-- T4 — PARTNER UPDATES -->
+<div id="t4" class="tp">
+    <h2>Partner Updates</h2>
+
+    <h3>Workato World Tour 2026 — Recap</h3>
+    <div class="card">
+        <p>The World Tour kicked off in San Francisco (March 12) and New York (March 19). Combined attendance: <strong>2,400 customers and prospects</strong>. Highlights:</p>
+        <ul>
+            <li>FedRAMP announcement generated 140 qualified SLED leads for partners</li>
+            <li>NL Recipe Builder live demo was the most attended session at both stops</li>
+            <li>Partner-led breakout sessions averaged 4.6/5.0 satisfaction score</li>
+            <li>Upcoming stops: London (April 8), Singapore (April 22), Sydney (May 6)</li>
+        </ul>
+        <div class="tip"><strong>✅ London spots still available:</strong> Contact your Partner Manager for complimentary tickets and booth availability.</div>
+    </div>
+
+    <h3>Elite Partner Program — Criteria Published</h3>
+    <div class="scard">
+        <h4>Elite Tier Qualification Criteria (Effective April 1, 2026)</h4>
+        <table>
+            <tr><th>Criteria</th><th>Threshold</th></tr>
+            <tr><td>Annual Partner-Sourced Pipeline</td><td>$2M+</td></tr>
+            <tr><td>Certified Team Members</td><td>10+ (including 2 Advanced certs)</td></tr>
+            <tr><td>Active Customer Deployments</td><td>20+</td></tr>
+            <tr><td>Customer NPS (Workato deployments)</td><td>50+</td></tr>
+            <tr><td>Partner Tenure</td><td>12+ months</td></tr>
+        </table>
+        <p>Current partners meeting criteria will be notified by April 5. New applications open April 1 via the Partner Portal.</p>
+    </div>
+
+    <h3>Federal & SLED Partner Enablement</h3>
+    <div class="card">
+        <p>With FedRAMP Moderate now achieved, Workato is investing heavily in the Federal and SLED market. New partner resources available immediately:</p>
+        <ul>
+            <li><strong>Federal Sales Playbook</strong> — SLED-specific discovery questions, objection handling, and competitive positioning</li>
+            <li><strong>GovCloud Demo Environment</strong> — Dedicated demo workspace pre-loaded with federal use case recipes</li>
+            <li><strong>ATO Acceleration Package</strong> — Documentation package to help customer agencies fast-track their own ATO using Workato's FedRAMP package</li>
+            <li><strong>GSA Schedule Co-sell</strong> — Workato is now on GSA Schedule 70; partners can co-sell under this vehicle</li>
+        </ul>
+    </div>
+
+    <h3>Partner Spotlight: CloudBridge Solutions</h3>
+    <div class="scard">
+        <p><strong>CloudBridge Solutions</strong> (Gold Partner, Chicago) deployed Workato's Multi-Agent Orchestration to automate end-to-end employee onboarding for a Fortune 500 insurance company. Results after 60 days:</p>
+        <ul>
+            <li>Onboarding time reduced from 14 days to 2.5 days</li>
+            <li>92% reduction in manual HR data entry</li>
+            <li>$840,000 annual savings in process costs</li>
+            <li>Deal size: $380,000 ACV</li>
+        </ul>
+        <div class="tip"><strong>✅ Case study available</strong> in the Partner Portal Asset Library under Success Stories.</div>
+    </div>
+</div>
+
+<!-- T5 — ROADMAP -->
+<div id="t5" class="tp">
+    <h2>Roadmap Preview</h2>
+    <p>What is coming in Q2 2026. All dates and features are subject to change.</p>
+    <div class="note"><strong>⚠️ Confidential:</strong> Roadmap information is for partner use only and should not be shared externally without written approval from your Workato partner manager.</div>
+
+    <h3>April 2026</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Natural Language Recipe Builder — GA</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Following early access feedback, the NL Recipe Builder will reach GA in April with support for up to 15-step recipes, conditional logic generation, and loop handling. All 1,200+ connectors will be supported at GA (vs. ~80 in early access). Target: April 14, 2026.</p><div class="br"><span class="b b-new">GA</span><span class="b b-dep">All Plans</span></div></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Workato IQ — Proactive Automation Recommendations</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Workato IQ analyzes your workspace activity and proactively suggests new automations you should build — based on patterns in your app usage, manual processes detected via browser extension, and benchmarks from similar companies. Target: April 28, 2026.</p><div class="br"><span class="b b-new">Beta</span><span class="b b-dep">Enterprise</span></div></div>
+        </div>
+    </div>
+
+    <h3>May–June 2026</h3>
+    <div class="acc">
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>AI Marketplace Discovery</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Semantic search and AI-powered connector recommendations in the Marketplace. Ask "I need to sync customer data between my ERP and CRM" and get ranked connector and template suggestions. Target: May 2026.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Cross-Workspace Recipe Distribution</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>Partners managing multiple customer workspaces can publish and version-control recipes in a central Partner Hub, then push updates to all subscribed customer workspaces with one click. Target: June 2026.</p></div>
+        </div>
+        <div class="acc-item">
+            <div class="acc-header" onclick="this.parentElement.classList.toggle('open')"><h4>Workato Data Cloud Connector</h4><span class="acc-arrow">▼</span></div>
+            <div class="acc-body"><p>A native connector to Snowflake, Databricks, and BigQuery that enables recipes to read and write to data warehouses at scale — without leaving the Workato environment. Optimized for bulk operations and streaming use cases. Target: June 2026.</p></div>
+        </div>
+    </div>
+
+    <h3>Q2 Roadmap Summary</h3>
+    <table>
+        <tr><th>Feature</th><th>Target</th><th>Plans</th><th>Status</th></tr>
+        <tr><td>NL Recipe Builder GA</td><td>Apr 14, 2026</td><td>All Plans</td><td><span class="tag-pill blue">In Dev</span></td></tr>
+        <tr><td>Workato IQ</td><td>Apr 28, 2026</td><td>Enterprise</td><td><span class="tag-pill blue">Beta</span></td></tr>
+        <tr><td>AI Marketplace Discovery</td><td>May 2026</td><td>All Plans</td><td><span class="tag-pill blue">In Dev</span></td></tr>
+        <tr><td>Cross-Workspace Distribution</td><td>Jun 2026</td><td>Enterprise</td><td><span class="tag-pill purple">Planning</span></td></tr>
+        <tr><td>Data Cloud Connector</td><td>Jun 2026</td><td>Enterprise+</td><td><span class="tag-pill purple">Planning</span></td></tr>
+    </table>
+</div>
+
+<footer>Workato Partner Connect &nbsp;·&nbsp; March 2026 Product Brief &nbsp;·&nbsp; Confidential — For Partner Use Only</footer>
+
+</div>
+<script>
+function go(id){
+    document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+    document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    const tabs=['t1','t2','t3','t4','t5'];
+    const idx=tabs.indexOf(id);
+    if(idx>=0)document.querySelectorAll('.tbtn')[idx].classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
